@@ -14,3 +14,9 @@
 - **HTTP Status Constants & Union Type:** Added frozen `HTTP_STATUS` constants (`server/src/constants/httpStatus.ts`) paired with a derived `HttpStatusCode` union type (`200 | 201 | 400 | 401 | 403 | 404 | 409 | 429 | 500`) and barrel export (`server/src/constants/index.ts`).
 - **Typed Response Helper:** Built `sendResponse` (`server/src/utils/sendResponse.ts`) using Express `Request`/`Response` types and `HttpStatusCode` constraints to standardize JSON API payloads.
 - **Modular Health Service & Routing:** Created `healthService` (`server/src/services/`) and mounted `healthRouter` (`GET /health`) through the central Express `router` in `server/src/app.ts`, verified live on port `5400` returning status, health message, and `process.uptime()`.
+
+## Milestone #2 — Typed Operational Error Hierarchy
+**Date:** December 31, 2026
+
+- **Base `AppError` Class:** Implemented typed `AppError` extending native `Error` (`server/src/errors/app.error.ts`) with `readonly` properties (`code`, `statusCode`, `details`, `isOperational`), `HttpStatusCode` enforcement, and clean `Error.captureStackTrace` handling.
+- **Operational HTTP Error Subclasses:** Added 6 typed operational subclasses (`BadRequestError` `400`, `UnauthenticatedError` `401`, `ForbiddenError` `403`, `NotFoundError` `404`, `ConflictError` `409`, and `TooManyRequestsError` `429`) with dedicated option interfaces and barrel exports (`server/src/errors/index.ts`).
