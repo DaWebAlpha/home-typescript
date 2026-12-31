@@ -1,1 +1,2 @@
-export { toNumber } from "./toNumber.js"
+export { toNumber } from "./toNumber.js";
+export { sendResponse } from "./sendResponse.js";
