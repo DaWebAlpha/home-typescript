@@ -3,6 +3,7 @@ import { AppError } from "../errors/index.js";
 import { sendResponse } from "../utils/index.js";
 import { HTTP_STATUS, type HttpStatusCode } from "../constants/index.js";
 import { config } from "../config/index.js";
+import { systemLogger } from "../logger/index.js";
 
 const handleErrorMiddleware = (
   error: unknown,
@@ -41,9 +42,9 @@ const handleErrorMiddleware = (
   };
 
   if (isOperational && statusCode < 500) {
-    console.warn(message, logPayload);
+    systemLogger.warn(logPayload, message);
   } else {
-    console.error(error instanceof Error ? error.message : message, logPayload);
+    systemLogger.error(logPayload, error instanceof Error ? error.message : message);
   }
 
   return sendResponse(request, response, {

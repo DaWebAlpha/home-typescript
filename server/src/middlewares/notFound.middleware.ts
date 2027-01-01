@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { sendResponse } from "../utils/index.js";
 import { HTTP_STATUS } from "../constants/index.js";
+import { systemLogger } from "../logger/pino.logger.js";
 
 const notFoundMiddleware = (
   request: Request,
@@ -13,17 +14,26 @@ const notFoundMiddleware = (
   const message = `The requested resource '${path}' could not be found on the server`;
   const code = "404_NOT_FOUND_ERROR";
 
-  return sendResponse(request, response, {
-    statusCode,
-    data: {
-      success: false,
-      title: code,
-      message,
-      code,
-      path,
-      method,
-    },
-  });
+    systemLogger.warn(
+        {
+            statusCode,
+            code,
+            path,
+            method
+        },
+          message,
+    )
+    return sendResponse(request, response, {
+      statusCode,
+      data: {
+        success: false,
+        title: code,
+        message,
+        code,
+        path,
+        method,
+      },
+    });
 };
 
 export { notFoundMiddleware };
