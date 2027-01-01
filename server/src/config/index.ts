@@ -11,6 +11,7 @@ const {
     LOG_DIRECTORY,
     SERVICE,
     MONGO_URI,
+    ALLOWED_ORIGINS
 } = process.env;
 
 const requiredEnvs = {
@@ -19,10 +20,14 @@ const requiredEnvs = {
 
 for(const [key, value] of Object.entries(requiredEnvs)){
     if(typeof value !== "string" || !value.trim()){
-        throw new Error(`Missing .env key: ${value}`);
+        throw new Error(`Missing .env key: ${key}`);
     }
 }
 
+const allowedOrigins = String(ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map(origin => origin.trim())
+    .filter(origin => origin !== "")
 const nodeEnv = validator(
     NODE_ENV,
     ["development", "test", "production"],
@@ -39,6 +44,7 @@ const config = Object.freeze({
     logDirectory: stringNormalizer(LOG_DIRECTORY, "logs"),
     service: stringNormalizer(SERVICE, "hometeacher"),
     mongoUri: MONGO_URI ?? "",
+    allowedOrigins,
 });
 
 export { config };
